@@ -1,0 +1,13 @@
+﻿.env
+.venv/
+data/
+results/
+__pycache__/
+*.pyc
+*.bak*
+*.zip
+*.docx
+patch_*.py
+run_all.ps1
+run_all.ps1.bak
+data_list.txt
