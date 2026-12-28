@@ -14,12 +14,12 @@ theo block (HDFS) hoặc đoạn 100 dòng (BGL) → Logistic Regression.
 - Python 3.10 trở lên
 - [Ollama](https://ollama.com/download), đang chạy
 - Khoảng 3 GB đĩa trống cho dữ liệu; nên có GPU
-- Không cần API key
+- Không cần API key (gpt-oss-20b qua Groq chỉ là mốc tham chiếu, không bắt buộc)
 
 ## 2. Cài đặt (Windows PowerShell)
 
 ```powershell
-git clone https://github.com/NahDang245/NT539_Group9.git nt539
+git clone https://github.com/NahDang245/NT539.R11_Group9.git nt539
 cd nt539
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
@@ -80,7 +80,18 @@ python run_all.py
 Nếu bị ngắt, chạy lại đúng lệnh đó: các lượt đã xong được bỏ qua.
 Bảng chi phí trong `final_cost.csv` cần kết quả của `llama3.2:3b`.
 
+Biểu đồ cho slide (chạy sau khi đã có kết quả):
+
+```powershell
+python src/make_charts.py
+```
+
+Ảnh được lưu ở `results/charts_slide/`.
+
 ## 5. Kết quả chính
+
+Các file trong `results/` được tạo ra sau khi chạy `run_all.py` (thư mục này không đưa lên
+repo vì dung lượng lớn). Các bảng dưới đây là kết quả nhóm đã chạy.
 
 | File trong `results/` | Nội dung |
 |---|---|
@@ -109,7 +120,7 @@ So sánh prompt trên BGL (PA / GA, một lượt mỗi ô):
 | Qwen 2.5 7B | 0,869 / 0,882 | 0,921 / 0,971 | 0,801 / 0,851 |
 | Gemma 3 4B | 0,842 / 0,865 | 0,781 / 0,866 | 0,788 / 0,806 |
 
-F1 phát hiện bất thường của LLM gần bằng Drain: HDFS 0,960; BGL chia ngẫu nhiên khoảng 0,996–0,997;
+F1 phát hiện bất thường của LLM gần bằng Drain: HDFS 0,960; BGL chia ngẫu nhiên khoảng 0,996–0,998;
 BGL chia theo thời gian 0,511.
 
 ## 6. Lưu ý khi đọc số liệu
@@ -132,5 +143,6 @@ src/*_table*.py, summarize.py, make_charts.py   bảng và biểu đồ
 src/ (còn lại)      script phân tích lỗi
 ```
 
-Biểu đồ số 6 (phân loại lỗi BGL) dùng số phân loại tay của nhóm, ghi sẵn trong `src/make_charts.py`.
-
+Biểu đồ phân loại lỗi BGL (`s15_phan_loai_loi.png`) dùng số phân loại tay của nhóm (30 cặp),
+ghi sẵn trong `TAXONOMY` của `src/make_charts.py`. Các biểu đồ cho slide được tạo bằng
+`python src/make_charts.py`, lưu ở `results/charts_slide/`.
